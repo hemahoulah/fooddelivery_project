@@ -1,0 +1,34 @@
+Voici le code sans l'héritage de template, intégré dans une structure HTML complète :
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste des Restaurants</title>
+    <!-- Inclusion de Bootstrap pour les classes list-group, d-flex, etc. -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container mt-4">
+        <h2>Restaurants</h2>
+        <div class="list-group">
+            {% for r in restaurants %}
+            <a href="{% url 'customer:restaurant_detail' r.pk %}" class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5>{{ r.name }}</h5>
+                </div>
+                <p>{{ r.description|truncatechars:120 }}</p>
+            </a>
+            {% empty %}
+            <p>Aucun restaurant trouvé.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+```

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Food Delivery - Accueil</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .hero {
+            background: linear-gradient(135deg, #ff6f00, #ff9800);
+            color: white;
+            padding: 60px 20px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+        .restaurant-card img {
+            height: 200px;
+            object-fit: cover;
+        }
+        .badge-open {
+            background-color: #28a745;
+        }
+        .badge-closed {
+            background-color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container mt-4">
+
+    <!-- HERO -->
+    <div class="hero text-center">
+        <h1 class="fw-bold">🍔 Food Delivery</h1>
+        <p class="lead">Commandez vos plats préférés, rapidement et facilement</p>
+    </div>
+
+    <!-- SECTION RESTAURANTS -->
+    <h3 class="mb-4">Restaurants disponibles</h3>
+
+    <div class="row">
+        {% for r in featured %}
+            <div class="col-md-4">
+                <div class="card restaurant-card mb-4 shadow-sm">
+
+                    {% if r.image %}
+                        <img src="{{ r.image.url }}" class="card-img-top" alt="{{ r.name }}">
+                    {% else %}
+                        <img src="https://via.placeholder.com/400x200?text=Restaurant"
+                             class="card-img-top">
+                    {% endif %}
+
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0">{{ r.name }}</h5>
+                            {% if r.open_now %}
+                                <span class="badge badge-open">Ouvert</span>
+                            {% else %}
+                                <span class="badge badge-closed">Fermé</span>
+                            {% endif %}
+                        </div>
+
+                        <p class="card-text mt-2 text-muted">
+                            {{ r.description|truncatechars:100 }}
+                        </p>
+
+                        <!-- Nombre de plats -->
+                        <p class="small text-secondary">
+                            🍽 {{ r.dishes.count }} plats disponibles
+                        </p>
+
+                        <a href="{% url 'customer:restaurant_detail' r.id %}"
+                           class="btn btn-warning w-100">
+                            Voir le menu
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p class="text-muted">Aucun restaurant disponible pour le moment.</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>
+
+
+
